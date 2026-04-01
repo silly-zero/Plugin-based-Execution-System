@@ -1,0 +1,34 @@
+syntax = "proto3";
+
+package proto;
+
+import "google/protobuf/struct.proto";
+
+option go_package = "plugin-system/proto";
+
+// PluginService 定义了插件和主程序之间的通信接口
+service PluginService {
+  // GetMetadata 获取插件的基础信息
+  rpc GetMetadata(GetMetadataRequest) returns (GetMetadataResponse);
+  
+  // Execute 执行插件逻辑
+  rpc Execute(ExecuteRequest) returns (ExecuteResponse);
+}
+
+message GetMetadataRequest {}
+
+message GetMetadataResponse {
+  string name = 1;
+  string version = 2;
+  string description = 3;
+}
+
+message ExecuteRequest {
+  // 使用 google.protobuf.Struct 来支持复杂的 map[string]any 数据
+  google.protobuf.Struct input_data = 1;
+}
+
+message ExecuteResponse {
+  google.protobuf.Struct output_data = 1;
+  string error = 2;
+}
